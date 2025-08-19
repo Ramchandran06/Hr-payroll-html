@@ -1,0 +1,464 @@
+/* attendance.css */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding: 0;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.title-and-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.date-picker-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+#date-picker-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+#date-picker {
+  padding: 8px;
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+/* Toggle Buttons */
+.toggle-button-group {
+  display: inline-flex;
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--card-bg);
+}
+
+.toggle-btn {
+  padding: 8px 16px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  border-right: 1px solid var(--divider-color);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:last-child {
+  border-right: none;
+}
+
+.toggle-btn:hover {
+  background-color: var(--body-bg);
+}
+
+.toggle-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Summary Card */
+.summary-card {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: var(--card-box-shadow);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.summary-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-color);
+  color: white;
+  flex-shrink: 0;
+}
+
+.summary-icon .material-icons {
+  font-size: 2rem;
+}
+
+.summary-content {
+  flex: 1;
+}
+
+.summary-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+  line-height: 1;
+}
+
+.summary-title {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* Records Card & List */
+.records-card {
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  margin-top: 24px;
+  box-shadow: var(--card-box-shadow);
+  overflow: hidden;
+}
+
+.records-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--divider-color);
+  background-color: var(--body-bg);
+}
+
+.records-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.records-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--divider-color);
+  transition: background-color 0.2s ease;
+}
+
+.record-item:hover {
+  background-color: var(--body-bg);
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-details {
+  flex: 1;
+}
+
+.record-details p {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.record-details .primary {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.record-details .secondary {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.status-chip {
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-present {
+  background-color: #4caf50;
+}
+.status-leave {
+  background-color: #ff9800;
+}
+.status-absent {
+  background-color: #f44336;
+}
+
+.record-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border-color: aqua;
+}
+
+.record-actions button:hover {
+  background-color: var(--body-bg);
+  color: var(--text-primary);
+}
+
+/* Action Menu Popup */
+.action-menu {
+  display: none;
+  position: absolute;
+  background: var(--card-bg);
+  box-shadow: var(--card-box-shadow);
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 100;
+  border: 1px solid var(--divider-color);
+}
+
+.action-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  transition: background-color 0.2s ease;
+}
+
+.action-menu button:hover {
+  background-color: var(--body-bg);
+}
+
+/* Monthly View */
+.view-hidden {
+  display: none;
+}
+
+.monthly-summary-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: var(--card-box-shadow);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.monthly-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.monthly-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.monthly-name {
+  font-size: 1.2rem;
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.monthly-percentage {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--divider-color);
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.progress-success {
+  background-color: #4caf50;
+}
+.progress-warning {
+  background-color: #ff9800;
+}
+.progress-error {
+  background-color: #f44336;
+}
+
+.monthly-stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--divider-color);
+}
+
+.stat-title {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  margin: 0 0 4px 0;
+}
+
+.stat-value {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0;
+}
+.grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -12px;
+  margin-bottom: 24px;
+}
+.grid-item {
+  padding: 12px;
+  box-sizing: border-box;
+  width: 100%; /* Default for mobile */
+}
+@media (min-width: 600px) {
+  /* sm breakpoint */
+  .col-sm-4 {
+    width: 33.33%;
+  }
+  .col-sm-6 {
+    width: 50%;
+  }
+}
+
+.stat-present {
+  color: #4caf50;
+}
+.stat-leave {
+  color: #ff9800;
+}
+.stat-absent {
+  color: #f44336;
+}
+
+/* Responsive Design */
+@media (max-width: 960px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .title-and-toggle {
+    width: 100%;
+  }
+
+  .date-picker-container {
+    width: 100%;
+  }
+
+  #date-picker {
+    width: 100%;
+  }
+
+  .summary-card {
+    padding: 16px;
+  }
+
+  .summary-value {
+    font-size: 1.5rem;
+  }
+
+  .records-header {
+    padding: 16px;
+  }
+
+  .record-item {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.25rem;
+  }
+
+  .toggle-button-group {
+    width: 100%;
+  }
+
+  .toggle-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .summary-card {
+    padding: 12px;
+  }
+
+  .summary-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .summary-icon .material-icons {
+    font-size: 1.5rem;
+  }
+
+  .summary-value {
+    font-size: 1.25rem;
+  }
+
+  .monthly-summary-card {
+    padding: 16px;
+  }
+
+  .monthly-stats {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

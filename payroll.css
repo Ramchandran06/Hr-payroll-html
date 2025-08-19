@@ -1,0 +1,301 @@
+
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding: 0;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.2;
+}
+
+#month-select {
+    padding: 10px 16px;
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    min-width: 200px;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.payroll-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--card-box-shadow);
+    overflow: hidden;
+}
+
+.summary-card-payroll {
+    background: var(--card-bg);
+    padding: 20px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: var(--card-box-shadow);
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.summary-card-payroll:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-hover-box-shadow);
+}
+
+.summary-card-payroll p { 
+    margin: 0; 
+    color: var(--text-secondary); 
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.summary-card-payroll h3 { 
+    margin: 8px 0 0 0; 
+    font-size: 2rem; 
+    color: var(--text-primary);
+    font-weight: bold;
+    line-height: 1;
+}
+
+.collapse-column {
+    width: 40px;
+}
+
+.collapse-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.collapse-btn:hover {
+    background-color: var(--body-bg);
+    color: var(--text-primary);
+}
+
+.collapse-btn .material-icons {
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+}
+
+.collapse-btn.expanded .material-icons {
+    transform: rotate(180deg);
+}
+
+.payslip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    background: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.payslip-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.payslip-btn .material-icons {
+    font-size: 1rem;
+}
+
+.details-row {
+    background-color: var(--body-bg);
+}
+
+.details-cell {
+    padding: 0 !important;
+    border-bottom: 1px solid var(--divider-color);
+}
+
+.details-box {
+    margin: 12px 20px 12px 60px;
+    padding: 20px;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    display: none;
+    border: 1px solid var(--divider-color);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.details-box.open {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.details-box h4 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.details-box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.details-box td {
+    border: none;
+    padding: 8px 12px;
+    font-size: 0.875rem;
+}
+
+.details-box td:first-child {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.details-box td:last-child {
+    text-align: right;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.employee-name-payroll {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.employee-role-payroll {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+
+.salary-amount {
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+.gross-salary {
+    color: var(--primary-color);
+}
+
+.net-salary {
+    color: var(--color-success);
+}
+
+.deductions {
+    color: var(--color-secondary);
+}
+
+
+@media (max-width: 960px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    #month-select {
+        min-width: 150px;
+    }
+    
+    .summary-card-payroll {
+        padding: 16px;
+    }
+    
+    .summary-card-payroll h3 {
+        font-size: 1.5rem;
+    }
+    
+    .details-box {
+        margin: 8px 16px 8px 50px;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-title {
+        font-size: 1.25rem;
+    }
+    
+    #month-select {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .summary-card-payroll {
+        padding: 12px;
+    }
+    
+    .summary-card-payroll h3 {
+        font-size: 1.25rem;
+    }
+    
+    .summary-card-payroll p {
+        font-size: 0.8rem;
+    }
+    
+    .details-box {
+        margin: 6px 12px 6px 40px;
+        padding: 12px;
+    }
+    
+    .details-box h4 {
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+    }
+    
+    .details-box td {
+        padding: 6px 8px;
+        font-size: 0.8rem;
+    }
+    
+    .payslip-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .payslip-btn .material-icons {
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,436 @@
+
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding: 0;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.settings-card { 
+    background: var(--card-bg); 
+    border-radius: 16px; 
+    box-shadow: var(--card-box-shadow);
+    overflow: hidden;
+}
+
+
+.tabs-container {
+    display: flex;
+    border-bottom: 1px solid var(--divider-color);
+    background-color: var(--body-bg);
+}
+
+.tab-btn {
+    padding: 16px 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    position: relative;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    min-width: 120px;
+    text-align: center;
+}
+
+.tab-btn:hover {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background-color: var(--card-bg);
+}
+
+.tab-content {
+    padding: 24px;
+    background-color: var(--card-bg);
+}
+
+.tab-panel {
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0);
+    }
+}
+
+.tab-panel h2 { 
+    margin-top: 0; 
+    font-size: 1.25rem; 
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.avatar-section { 
+    text-align: center; 
+}
+
+.settings-avatar { 
+    width: 100px; 
+    height: 100px; 
+    border-radius: 50%; 
+    background: var(--primary-color); 
+    color: white; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 3rem; 
+    margin: auto;
+    font-weight: bold;
+    box-shadow: var(--card-box-shadow);
+}
+
+.upload-btn { 
+    background: none; 
+    border: none; 
+    color: var(--primary-color); 
+    cursor: pointer; 
+    margin-top: 12px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.upload-btn:hover {
+    background-color: var(--body-bg);
+}
+
+.settings-divider { 
+    border: none; 
+    border-top: 1px solid var(--divider-color); 
+    margin: 32px 0; 
+}
+
+.form-grid { 
+    display: grid; 
+    gap: 16px; 
+}
+
+.tab-panel input, 
+.tab-panel textarea { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid var(--divider-color); 
+    border-radius: 8px; 
+    background: var(--input-bg); 
+    color: var(--text-primary); 
+    box-sizing: border-box;
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease;
+}
+
+.tab-panel input:focus,
+.tab-panel textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.tab-panel input:disabled { 
+    background: var(--body-bg); 
+    cursor: not-allowed;
+    color: var(--text-secondary);
+}
+
+.tab-panel label {
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    display: block;
+    font-size: 0.875rem;
+}
+
+.save-btn { 
+    background-color: var(--primary-color); 
+    color: white; 
+    border: none; 
+    padding: 12px 24px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    margin-top: 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.save-btn:hover {
+    background-color: var(--primary-dark-color);
+}
+
+.settings-section-card { 
+    border: 1px solid var(--divider-color); 
+    border-radius: 16px; 
+    margin-bottom: 24px;
+    background-color: var(--card-bg);
+    overflow: hidden;
+}
+
+.section-header { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding: 20px;
+    background-color: var(--body-bg);
+    border-bottom: 1px solid var(--divider-color);
+}
+
+.section-header .material-icons {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.section-header h2 { 
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin: 0;
+}
+
+.settings-section-card .grid-container { 
+    padding: 20px; 
+}
+
+.card-actions { 
+    padding: 20px; 
+    display: flex; 
+    justify-content: flex-end; 
+    border-top: 1px solid var(--divider-color);
+    background-color: var(--body-bg);
+}
+
+.card-actions .save-btn { 
+    margin-top: 0; 
+}
+
+.switch-setting { 
+    display: flex; 
+    align-items: center; 
+    gap: 16px; 
+    padding: 20px;
+}
+
+.setting-title { 
+    font-weight: 500; 
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.setting-desc { 
+    font-size: 0.875rem; 
+    color: var(--text-secondary); 
+    margin: 4px 0 0 0;
+    line-height: 1.4;
+}
+
+/* CSS Switch */
+.switch-container { 
+    position: relative; 
+    display: inline-block; 
+    width: 50px; 
+    height: 28px; 
+}
+
+.switch-container input { 
+    opacity: 0; 
+    width: 0; 
+    height: 0; 
+}
+
+.switch-slider { 
+    position: absolute; 
+    cursor: pointer; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0; 
+    background-color: var(--divider-color); 
+    transition: .4s; 
+    border-radius: 28px; 
+}
+
+.switch-slider:before { 
+    position: absolute; 
+    content: ""; 
+    height: 20px; 
+    width: 20px; 
+    left: 4px; 
+    bottom: 4px; 
+    background-color: white; 
+    transition: .4s; 
+    border-radius: 50%; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .switch-slider { 
+    background-color: var(--primary-color); 
+}
+
+input:checked + .switch-slider:before { 
+    transform: translateX(22px); 
+}
+
+
+.profile-info {
+    margin-bottom: 24px;
+}
+
+.profile-info .grid-item {
+    margin-bottom: 16px;
+}
+
+.profile-info label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.profile-info input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease;
+}
+
+.profile-info input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.profile-info input:disabled {
+    background: var(--body-bg);
+    cursor: not-allowed;
+    color: var(--text-secondary);
+}
+
+
+@media (max-width: 960px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .tabs-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+    
+    .tab-btn {
+        min-width: 100px;
+        padding: 12px 16px;
+        font-size: 0.8rem;
+    }
+    
+    .tab-content {
+        padding: 16px;
+    }
+    
+    .section-header {
+        padding: 16px;
+    }
+    
+    .settings-section-card .grid-container {
+        padding: 16px;
+    }
+    
+    .card-actions {
+        padding: 16px;
+    }
+    
+    .switch-setting {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-title {
+        font-size: 1.25rem;
+    }
+    
+    .tab-btn {
+        min-width: 80px;
+        padding: 10px 12px;
+        font-size: 0.75rem;
+    }
+    
+    .tab-content {
+        padding: 12px;
+    }
+    
+    .settings-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+    }
+    
+    .section-header {
+        padding: 12px;
+    }
+    
+    .section-header h2 {
+        font-size: 1rem;
+    }
+    
+    .settings-section-card .grid-container {
+        padding: 12px;
+    }
+    
+    .card-actions {
+        padding: 12px;
+    }
+    
+    .switch-setting {
+        padding: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .tab-panel input,
+    .tab-panel textarea {
+        padding: 10px;
+        font-size: 0.8rem;
+    }
+    
+    .save-btn {
+        padding: 10px 20px;
+        font-size: 0.8rem;
+    }
+}

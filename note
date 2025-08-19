@@ -1,0 +1,95 @@
+// script.js (Header Logic)
+
+function initializeHeader() {
+  const header = document.getElementById("main-header");
+  if (!header) return;
+  if (header.dataset.initialized) return;
+
+  console.log("Initializing Header...");
+
+  // ... (Your HTML Injection code here) ...
+
+  const profileButton = document.getElementById("profile-button");
+  const profileMenu = document.getElementById("profile-menu");
+  // ... (Get other dropdown elements)
+
+  const searchInput = document.getElementById("global-search-input");
+  const searchResultsContainer = document.getElementById(
+    "global-search-results"
+  );
+  const searchContainer = document.getElementById("global-search-container");
+  let debounceTimer;
+
+  // ... (Your Data and Render functions: renderProfileMenu, renderNotifications, performSearch, renderSearchResults) ...
+
+  // --- 5. Event Listeners ---
+  function setupEventListeners() {
+    // ... (Your existing listeners for profile dropdown, notifications, etc.)
+
+    // Search input listener with debounce (for showing dropdown)
+    searchInput.addEventListener("input", (e) => {
+      const searchTerm = e.target.value.trim();
+      clearTimeout(debounceTimer);
+      if (searchTerm.length === 0) {
+        searchResultsContainer.classList.remove("show");
+        return;
+      }
+      debounceTimer = setTimeout(() => {
+        performSearch(searchTerm);
+      }, 300);
+    });
+
+    // --- NEW: Event Listener for 'Enter' Key ---
+    searchInput.addEventListener("keydown", (e) => {
+      // Check if the pressed key was 'Enter'
+      if (e.key === "Enter") {
+        // Prevent any default browser action (like form submission)
+        e.preventDefault();
+
+        // Find the very first result item in the dropdown
+        const firstResult = searchResultsContainer.querySelector(
+          ".search-result-item"
+        );
+
+        // If a first result exists...
+        if (firstResult) {
+          console.log(
+            "Enter pressed. Navigating to first result:",
+            firstResult.dataset.path
+          );
+
+          // Get its path and navigate
+          const path = firstResult.dataset.path;
+          window.location.href = path;
+
+          // Clean up the search bar and hide the results
+          searchInput.value = "";
+          searchResultsContainer.classList.remove("show");
+        }
+      }
+    });
+    // --- END OF NEW CODE ---
+
+    // Search results click listener (for mouse clicks)
+    searchResultsContainer.addEventListener("click", (e) => {
+      const resultItem = e.target.closest(".search-result-item");
+      if (resultItem) {
+        const path = resultItem.dataset.path;
+        window.location.href = path;
+        searchInput.value = "";
+        searchResultsContainer.classList.remove("show");
+      }
+    });
+
+    // ... (Your global click away listener) ...
+  }
+
+  // --- 6. Initial Execution ---
+  // renderProfileMenu();
+  // renderNotifications();
+  setupEventListeners();
+
+  header.dataset.initialized = "true";
+}
+
+document.addEventListener("DOMContentLoaded", initializeHeader);

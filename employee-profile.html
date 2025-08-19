@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Profile</title>
+
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="sidebar.css" />
+
+    <link rel="stylesheet" href="employee-profile.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main-content-wrapper">
+        <main class="content-area" id="employee-profile-content">
+          <div id="loading-message">Loading employee data...</div>
+
+          <div id="not-found-message" style="display: none">
+            <h1>Employee Not Found</h1>
+            <p>The employee you are looking for does not exist.</p>
+            <a href="index.html#employees" class="back-link"
+              >Back to Employee List</a
+            >
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="sidebar.js"></script>
+
+    <script src="employee-profile.js"></script>
+  </body>
+</html>

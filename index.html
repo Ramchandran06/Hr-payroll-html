@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HR Portal Dashboard</title>
+
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="stylesheet" href="sidebar.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="employees.css" />
+    <link rel="stylesheet" href="attendance.css" />
+    <link rel="stylesheet" href="leave.css" />
+    <link rel="stylesheet" href="payroll.css" />
+    <link rel="stylesheet" href="reports.css" />
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h2 class="sidebar-title">Admin Panel</h2>
+          <button class="collapse-btn" id="collapse-btn" title="Toggle Sidebar">
+            <span class="material-icons">chevron_left</span>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <ul class="menu-list main-menu"></ul>
+          <ul class="menu-list bottom-menu"></ul>
+        </nav>
+      </aside>
+
+      <div class="main-content-wrapper">
+        <header class="header">
+          <div class="toolbar">
+            <div class="header-left">
+              <nav class="breadcrumbs" aria-label="breadcrumb">
+                <ol id="breadcrumb-list"></ol>
+              </nav>
+            </div>
+            <div class="spacer"></div>
+            <div class="header-right">
+              <div class="search-container" id="search-container">
+                <div class="search-input-wrapper">
+                  <span class="material-icons search-icon">search</span>
+                  <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search..."
+                  />
+                  <div
+                    class="loader"
+                    id="search-loader"
+                    style="display: none"
+                  ></div>
+                </div>
+                <div class="search-results-popper" id="search-results"></div>
+              </div>
+              <div class="notification-container">
+                <button
+                  class="icon-button"
+                  id="notifications-button"
+                  title="Notifications"
+                >
+                  <span class="badge" id="notification-badge"></span>
+                  <span class="material-icons">notifications</span>
+                </button>
+                <div
+                  class="dropdown-menu notifications-menu"
+                  id="notifications-menu"
+                ></div>
+              </div>
+              <div class="profile-container">
+                <button
+                  class="profile-button"
+                  id="profile-button"
+                  title="Account settings"
+                >
+                  <div class="avatar">A</div>
+                  <div class="user-info">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">Administrator</span>
+                  </div>
+                  <span class="material-icons">keyboard_arrow_down</span>
+                </button>
+                <div class="dropdown-menu profile-menu" id="profile-menu"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content-area">
+          <div id="dashboard-page" class="page-content">
+            <div class="dashboard-header">
+              <h1 class="page-title">Dashboard</h1>
+            </div>
+
+            <div class="grid-container" id="kpi-grid-container"></div>
+
+            <div class="grid-container">
+              <div class="grid-item col-xs-6 col-sm-6 col-md-6 col-lg-6">
+                <div class="chart-card">
+                  <h2 class="card-title">Weekly Activity</h2>
+                  <canvas id="weeklyActivityChart"></canvas>
+                </div>
+              </div>
+              <div class="grid-item col-xs-6 col-sm-6 col-lg-6">
+                <div class="chart-card">
+                  <h2 class="card-title">Employees by Department</h2>
+                  <canvas id="departmentChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-container">
+              <div
+                class="grid-item col-xs-6 col-sm-6 col-md-6"
+                id="recent-activities-container"
+              ></div>
+              <div
+                class="grid-item col-xs-6 col-sm-6 col-md-6"
+                id="upcoming-events-container"
+              ></div>
+            </div>
+          </div>
+
+          <div id="employees-page" class="page-content page-hidden">
+            <div class="page-header">
+              <h1 class="page-title">Our Team</h1>
+              <div class="filter-bar">
+                <div class="search-input-wrapper">
+                  <span class="material-icons">search</span>
+                  <input
+                    type="text"
+                    id="search-term"
+                    placeholder="Search by name..."
+                  />
+                </div>
+                <select id="department-filter"></select>
+                <select id="role-filter"></select>
+                <select id="sort-by">
+                  <option value="name-asc">Name (A-Z)</option>
+                  <option value="name-desc">Name (Z-A)</option>
+                </select>
+                <button class="add-employee-btn" id="add-employee-btn">
+                  <span class="material-icons">add</span> Add Employee
+                </button>
+              </div>
+            </div>
+
+            <div class="employee-grid" id="employee-grid"></div>
+
+            <div id="no-results-message" style="display: none">
+              <p>No employees found...</p>
+            </div>
+
+            <div class="pagination-container" id="pagination-container"></div>
+          </div>
+          <div id="attendance-page" class="page-content page-hidden">
+            <div class="page-header">
+              <div class="title-and-toggle">
+                <h1 class="page-title">Attendance</h1>
+                <div class="toggle-button-group" id="view-toggle">
+                  <button class="toggle-btn active" data-view="daily">
+                    Daily
+                  </button>
+                  <button class="toggle-btn" data-view="monthly">
+                    Monthly
+                  </button>
+                </div>
+              </div>
+              <div class="date-picker-container">
+                <label for="date-picker" id="date-picker-label"
+                  >Select Date</label
+                >
+                <input type="date" id="date-picker" />
+              </div>
+            </div>
+
+            <div id="daily-view-container">
+              <div class="grid-container" id="summary-cards-grid"></div>
+              <div class="records-card">
+                <div class="records-header">
+                  <h2 id="records-title">Records for Today</h2>
+                </div>
+                <ul class="records-list" id="daily-records-list"></ul>
+              </div>
+            </div>
+
+            <div id="monthly-view-container" class="view-hidden">
+              <h2 id="monthly-summary-title">Monthly Summary for this month</h2>
+              <div class="grid-container" id="monthly-summary-grid"></div>
+            </div>
+          </div>
+
+          <div class="action-menu" id="record-action-menu">
+            <button data-status="Present">Mark as Present</button>
+            <button data-status="Absent">Mark as Absent</button>
+            <button data-status="Leave">Mark as Leave</button>
+          </div>
+
+          <div id="leave-management-page" class="page-content page-hidden">
+            <h1 class="page-title">Leave Management</h1>
+
+            <div class="leave-card">
+              <div class="tabs-container" id="leave-tabs">
+                <button class="tab-btn active" data-status="All">
+                  All Requests
+                </button>
+                <button class="tab-btn" data-status="Pending">Pending</button>
+                <button class="tab-btn" data-status="Approved">Approved</button>
+                <button class="tab-btn" data-status="Rejected">Rejected</button>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Employee Name</th>
+                      <th>Leave Type</th>
+                      <th>Dates</th>
+                      <th>Days</th>
+                      <th>Status</th>
+                      <th class="actions-column">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leave-requests-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div id="payroll-page" class="page-content page-hidden">
+            <div class="page-header">
+              <h1 class="page-title">Payroll Management</h1>
+              <select id="month-select"></select>
+            </div>
+
+            <div class="grid-container" id="payroll-summary-cards"></div>
+
+            <div class="payroll-card">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="collapse-column"></th>
+                      <th>Employee Name</th>
+                      <th>Gross Salary</th>
+                      <th>Deductions</th>
+                      <th>Net Salary</th>
+                      <th class="actions-column">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="payroll-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div id="reports-page" class="page-content page-hidden">
+            <h1 class="page-title">Reports</h1>
+            <div class="reports-card">
+              <div class="tabs-container" id="reports-tabs">
+                <button class="tab-btn active" data-tab="attendance">
+                  Attendance
+                </button>
+                <button class="tab-btn" data-tab="leave">Leave</button>
+                <button class="tab-btn" data-tab="headcount">Headcount</button>
+              </div>
+              <div class="tab-content">
+                <div id="attendance-tab" class="tab-panel">
+                  <div class="tab-panel-header">
+                    <h2>Monthly Attendance Summary</h2>
+                    <div class="panel-actions">
+                      <input
+                        type="month"
+                        id="attendance-month-picker"
+                        class="date-picker-input"
+                      />
+
+                      <button id="export-csv-btn" class="action-button">
+                        <span class="material-icons">download</span> Export
+                      </button>
+                    </div>
+                  </div>
+                  <div class="table-wrapper">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Employee Name</th>
+                          <th>Present</th>
+                          <th>Leave</th>
+                          <th>Absent</th>
+                        </tr>
+                      </thead>
+                      <tbody id="attendance-report-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div id="leave-tab" class="tab-panel" style="display: none">
+                  <h2>Leave Type Distribution</h2>
+                  <div class="chart-container">
+                    <canvas id="leavePieChart"></canvas>
+                  </div>
+                </div>
+                <div id="headcount-tab" class="tab-panel" style="display: none">
+                  <h2>Headcount Report</h2>
+                  <p class="placeholder-text">
+                    Summary of employees by department and hiring trends.
+                  </p>
+
+                  <div class="grid-container" id="headcount-summary-grid"></div>
+
+                  <div class="grid-container">
+                    <div class="grid-item col-xs-12 col-sm-6 col-md-6">
+                      <div class="chart-card-report">
+                        <h3>Employees by Department</h3>
+                        <canvas id="departmentBarChart"></canvas>
+                      </div>
+                    </div>
+                    <div class="grid-item col-xs-12 col-sm-6 col-md-6">
+                      <div class="chart-card-report">
+                        <h3>Hiring Trend (Last 12 Months)</h3>
+                        <canvas id="hiringTrendChart"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="settings-page" class="page-content page-hidden">
+            <h1 class="page-title">Settings</h1>
+            <div class="settings-card">
+              <div class="tabs-container" id="settings-tabs">
+                <button class="tab-btn active" data-tab="profile">
+                  Profile
+                </button>
+                <button class="tab-btn" data-tab="general">General</button>
+              </div>
+
+              <div class="tab-content">
+                <div id="profile-tab" class="tab-panel">
+                  <h2>Profile Information</h2>
+                  <div class="grid-container profile-info">
+                    <div class="grid-item col-sm-3 avatar-section">
+                      <div class="settings-avatar">A</div>
+                      <button class="upload-btn">Upload Image</button>
+                    </div>
+                    <div class="grid-item col-sm-6">
+                      <label for="full-name">Full Name</label>
+                      <input type="text" id="full-name" value="Admin User" />
+                      <label for="email-address">Email Address</label>
+                      <input
+                        type="email"
+                        id="email-address"
+                        value="admin@sit.com"
+                        disabled
+                      />
+                    </div>
+                  </div>
+                  <hr class="settings-divider" />
+                  <h2>Change Password</h2>
+                  <div class="form-grid col-sm-6">
+                    <input type="password" placeholder="Current Password" />
+                    <input type="password" placeholder="New Password" />
+                    <input type="password" placeholder="Confirm New Password" />
+                  </div>
+                  <button class="save-btn">Update Password</button>
+                </div>
+
+                <div id="general-tab" class="tab-panel" style="display: none">
+                  <div class="settings-section-card">
+                    <div class="section-header">
+                      <span class="material-icons">business</span>
+                      <h2>Company Information</h2>
+                    </div>
+                    <div class="grid-container">
+                      <div class="grid-item col-sm-6">
+                        <input type="text" value="HR Portal Inc." />
+                      </div>
+                      <div class="grid-item col-sm-6">
+                        <input type="tel" value="+91 98765 43210" />
+                      </div>
+                      <div class="grid-item col-xs-12">
+                        <textarea rows="2">
+123, Tech Park, Chennai, India</textarea
+                        >
+                      </div>
+                    </div>
+                    <div class="card-actions">
+                      <button class="save-btn">Save Changes</button>
+                    </div>
+                  </div>
+                  <div class="settings-section-card">
+                    <div class="section-header">
+                      <span class="material-icons">palette</span>
+                      <h2>Appearance</h2>
+                    </div>
+                    <div class="switch-setting">
+                      <label class="switch-container">
+                        <input type="checkbox" id="dark-mode-switch" />
+                        <span class="switch-slider"></span>
+                      </label>
+                      <div>
+                        <p class="setting-title">Enable Dark Mode</p>
+                        <p class="setting-desc">
+                          Switch between light and dark themes.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="modal-overlay" id="add-employee-modal-overlay"></div>
+    <div class="modal" id="add-employee-modal">
+      <h2 class="modal-title">Add New Employee</h2>
+      <p class="modal-subtitle">Please fill out the form below.</p>
+      <form id="add-employee-form">
+        <div class="input-group">
+          <label>Full Name</label><input type="text" name="name" required />
+        </div>
+        <div class="input-group">
+          <label>Email Address</label
+          ><input type="email" name="email" required />
+        </div>
+        <div class="input-group">
+          <label>Role / Position</label
+          ><input type="text" name="role" required />
+        </div>
+        <div class="input-group">
+          <label>Department</label
+          ><input type="text" name="department" required />
+        </div>
+        <div class="input-group">
+          <label>Phone Number</label><input type="tel" name="phone" />
+        </div>
+      </form>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancel-btn">
+          Cancel
+        </button>
+        <button type="button" class="btn-primary" id="save-employee-btn">
+          Add Employee
+        </button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+
+    <script src="data.js"></script>
+
+    <script src="script.js"></script>
+
+    <script src="sidebar.js"></script>
+
+    <script src="dashboard.js"></script>
+
+    <script src="employees.js"></script>
+
+    <script src="attendance.js"></script>
+
+    <script src="leave.js"></script>
+
+    <script src="payroll.js"></script>
+
+    <script src="reports.js"></script>
+
+    <script src="settings.js"></script>
+    <script src="theme.js"></script>
+
+    <script src="app.js"></script>
+  </body>
+</html>
